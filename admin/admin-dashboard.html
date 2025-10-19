@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SIPENTA MAN Ambon</title>
+    <link rel="icon" type="image/x-icon" href="aset/logo.webp">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-sidebar {
+            background: var(--dark);
+            color: white;
+            width: 250px;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 1rem;
+        }
+        
+        .admin-content {
+            margin-left: 250px;
+            padding: 0;
+        }
+        
+        .sidebar-header {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--gray);
+            margin-bottom: 1rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            display: block;
+            transition: background 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: var(--primary);
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+            margin-right: 10px;
+        }
+        
+        .admin-header {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        
+        .admin-main {
+            padding: 2rem;
+        }
+        
+        .stats-grid-admin {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card-admin {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-card-admin.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .stat-card-admin.success {
+            border-left-color: var(--success);
+        }
+        
+        .stat-card-admin.danger {
+            border-left-color: var(--danger);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                position: relative;
+                min-height: auto;
+            }
+            
+            .admin-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <img src="../aset/logo.png" alt="MAN Ambon" style="height: 50px;">
+            <h3>MAN AMBON</h3>
+            <p style="font-size: 0.8rem; opacity: 0.8;">Admin Panel</p>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="manage-pengajuan.html"><i class="fas fa-tasks"></i> Kelola Pengajuan</a></li>
+            <li><a href="#"><i class="fas fa-users"></i> Data User</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Pengaturan</a></li>
+            <li><a href="#"><i class="fas fa-chart-bar"></i> Laporan</a></li>
+            <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+    
+    <div class="admin-content">
+        <div class="admin-header">
+            <h2>Admin Dashboard</h2>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span>Selamat datang, <strong>Admin MAN Ambon</strong></span>
+                <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-main">
+            <!-- Stats Grid -->
+            <div class="stats-grid-admin">
+                <div class="stat-card-admin">
+                    <span class="stat-number">156</span>
+                    <p>Total Pengajuan</p>
+                </div>
+                <div class="stat-card-admin warning">
+                    <span class="stat-number">23</span>
+                    <p>Menunggu Verifikasi</p>
+                </div>
+                <div class="stat-card-admin success">
+                    <span class="stat-number">128</span>
+                    <p>Disetujui</p>
+                </div>
+                <div class="stat-card-admin danger">
+                    <span class="stat-number">5</span>
+                    <p>Ditolak</p>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions" style="margin-bottom: 2rem;">
+                <a href="manage-pengajuan.html" class="btn btn-primary" style="text-align: center;">
+                    <i class="fas fa-tasks"></i><br>
+                    Kelola Pengajuan
+                </a>
+                <a href="#" class="btn btn-outline" style="text-align: center; background: white; color: var(--primary);">
+                    <i class="fas fa-user-plus"></i><br>
+                    Tambah User
+                </a>
+                <a href="#" class="btn btn-outline" style="text-align: center; background: white; color: var(--primary);">
+                    <i class="fas fa-file-export"></i><br>
+                    Export Laporan
+                </a>
+                <a href="#" class="btn btn-outline" style="text-align: center; background: white; color: var(--primary);">
+                    <i class="fas fa-cog"></i><br>
+                    Pengaturan
+                </a>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                <!-- Recent Pengajuan -->
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Pengajuan Terbaru</h3>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>No. Permohonan</th>
+                                    <th>Pemohon</th>
+                                    <th>Jenis Layanan</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PTSP/2024/00156</td>
+                                    <td>Ahmad</td>
+                                    <td>Surat Keterangan</td>
+                                    <td>18 Nov 2024</td>
+                                    <td><span class="status status-pending">Pending</span></td>
+                                    <td>
+                                        <a href="manage-pengajuan.html" class="btn" style="padding: 5px 10px; background: var(--primary); color: white;">Proses</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PTSP/2024/00155</td>
+                                    <td>Siti</td>
+                                    <td>Legalisir Ijazah</td>
+                                    <td>18 Nov 2024</td>
+                                    <td><span class="status status-pending">Pending</span></td>
+                                    <td>
+                                        <a href="manage-pengajuan.html" class="btn" style="padding: 5px 10px; background: var(--primary); color: white;">Proses</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PTSP/2024/00154</td>
+                                    <td>Budi</td>
+                                    <td>Transkrip Nilai</td>
+                                    <td>17 Nov 2024</td>
+                                    <td><span class="status status-approved">Disetujui</span></td>
+                                    <td>
+                                        <a href="#" class="btn" style="padding: 5px 10px; background: var(--success); color: white;">Lihat</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PTSP/2024/00153</td>
+                                    <td>Rina</td>
+                                    <td>Pindah Sekolah</td>
+                                    <td>17 Nov 2024</td>
+                                    <td><span class="status status-rejected">Ditolak</span></td>
+                                    <td>
+                                        <a href="#" class="btn" style="padding: 5px 10px; background: var(--danger); color: white;">Lihat</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- System Info -->
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Informasi Sistem</h3>
+                    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Server Status</strong>
+                            <span style="float: right; color: var(--success);">
+                                <i class="fas fa-circle"></i> Online
+                            </span>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Total Users</strong>
+                            <span style="float: right;">245</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Disk Usage</strong>
+                            <span style="float: right;">65%</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Last Backup</strong>
+                            <span style="float: right;">18 Nov 2024</span>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <small style="color: var(--gray);">
+                                <i class="fas fa-info-circle"></i> 
+                                Sistem terakhir diupdate: 15 Nov 2024
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 1rem;">
+                        <h4 style="margin-bottom: 1rem;">Statistik Hari Ini</h4>
+                        <div style="display: flex; justify-content: space-around; text-align: center;">
+                            <div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">8</div>
+                                <small>Pengajuan Baru</small>
+                            </div>
+                            <div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: var(--success);">12</div>
+                                <small>Disetujui</small>
+                            </div>
+                            <div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: var(--danger);">1</div>
+                                <small>Ditolak</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

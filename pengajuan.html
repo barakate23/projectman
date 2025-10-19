@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Layanan - SIPENTA MAN Ambon</title>
+    <link rel="icon" type="image/x-icon" href="aset/logo.webp">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="aset/logo.png" alt="MAN Ambon">
+                    <div class="logo-text">
+                        <h1>MAN AMBON</h1>
+                        <p>PTSP Digital</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 2rem;">
+                    <a href="dashboard.html" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </a>
+                    <span style="color: white;">Halo, <strong>Ahmad</strong></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Pengajuan Content -->
+    <section class="dashboard">
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <h2>Pengajuan Layanan Baru</h2>
+                <p>Isi form berikut untuk mengajukan layanan yang Anda butuhkan</p>
+            </div>
+            
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <form id="pengajuanForm">
+                    <div class="form-group">
+                        <label for="jenisLayanan">Jenis Layanan *</label>
+                        <select id="jenisLayanan" class="form-control" required>
+                            <option value="">Pilih Jenis Layanan</option>
+                            <option value="surat-aktif">Surat Keterangan Aktif</option>
+                            <option value="surat-lulus">Surat Keterangan Lulus</option>
+                            <option value="transkrip">Transkrip Nilai</option>
+                            <option value="legalisir-ijazah">Legalisir Ijazah</option>
+                            <option value="legalisir-raport">Legalisir Raport</option>
+                            <option value="pindah-sekolah">Permohonan Pindah Sekolah</option>
+                            <option value="beasiswa">Pengajuan Beasiswa</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="keterangan">Keterangan/Keperluan *</label>
+                        <textarea id="keterangan" class="form-control" rows="4" placeholder="Jelaskan keperluan pengajuan layanan ini..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Dokumen Persyaratan *</label>
+                        <div style="border: 2px dashed #e2e8f0; padding: 2rem; text-align: center; border-radius: 5px;">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--gray); margin-bottom: 1rem;"></i>
+                            <p>Drag & drop file di sini atau klik untuk memilih</p>
+                            <input type="file" id="dokumen" style="display: none;" multiple>
+                            <button type="button" onclick="document.getElementById('dokumen').click()" class="btn btn-outline" style="margin-top: 1rem;">
+                                <i class="fas fa-folder-open"></i> Pilih File
+                            </button>
+                        </div>
+                        <small style="color: var(--gray);">Format: PDF, JPG, PNG (Maks. 5MB per file)</small>
+                    </div>
+                    
+                    <div id="fileList" style="margin-bottom: 1.5rem;"></div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Ajukan Permohonan
+                        </button>
+                        <a href="dashboard.html" class="btn btn-outline" style="background: white; color: var(--primary);">
+                            <i class="fas fa-times"></i> Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Informasi Persyaratan -->
+            <div style="background: #e0f2fe; padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                <h4 style="color: var(--primary); margin-bottom: 1rem;">
+                    <i class="fas fa-info-circle"></i> Informasi Penting
+                </h4>
+                <ul style="color: var(--dark);">
+                    <li>Pastikan semua data yang diisi sudah benar</li>
+                    <li>Upload dokumen persyaratan yang lengkap dan jelas</li>
+                    <li>Proses verifikasi membutuhkan waktu 1-3 hari kerja</li>
+                    <li>Anda dapat melacak status permohonan di halaman tracking</li>
+                    <li>Untuk pertanyaan, hubungi admin PTSP di (0910) 123456</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

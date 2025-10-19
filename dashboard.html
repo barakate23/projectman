@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SIPENTA MAN Ambon</title>
+    <link rel="icon" type="image/x-icon" href="aset/logo.webp">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="aset/logo.png" alt="MAN Ambon">
+                    <div class="logo-text">
+                        <h1>MAN AMBON</h1>
+                        <p>PTSP Digital</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 2rem;">
+                    <span style="color: white;">Halo, <strong>Ahmad</strong></span>
+                    <a href="index.html" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard">
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <h2>Dashboard Siswa</h2>
+                <p>Selamat datang di sistem PTSP MAN Ambon</p>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">5</span>
+                    <p>Total Pengajuan</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <p>Disetujui</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">1</span>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">1</span>
+                    <p>Perlu Revisi</p>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="pengajuan.html" class="btn btn-primary" style="text-align: center;">
+                    <i class="fas fa-plus-circle"></i><br>
+                    Ajukan Layanan Baru
+                </a>
+                <a href="tracking.html" class="btn btn-outline" style="text-align: center; background: white; color: var(--primary);">
+                    <i class="fas fa-search"></i><br>
+                    Lacak Permohonan
+                </a>
+                <a href="#" class="btn btn-outline" style="text-align: center; background: white; color: var(--primary);">
+                    <i class="fas fa-history"></i><br>
+                    Riwayat Pengajuan
+                </a>
+                <a href="#" class="btn btn-outline" style="text-align: center; background: white; color: var(--primary);">
+                    <i class="fas fa-user-edit"></i><br>
+                    Profil Saya
+                </a>
+            </div>
+            
+            <!-- Recent Pengajuan -->
+            <div style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Pengajuan Terbaru</h3>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>No. Permohonan</th>
+                                <th>Jenis Layanan</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PTSP/2024/00123</td>
+                                <td>Surat Keterangan Aktif</td>
+                                <td>15 Nov 2024</td>
+                                <td><span class="status status-approved">Disetujui</span></td>
+                                <td>
+                                    <a href="#" class="btn" style="padding: 5px 10px; background: var(--primary); color: white;">Detail</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>PTSP/2024/00124</td>
+                                <td>Legalisir Ijazah</td>
+                                <td>16 Nov 2024</td>
+                                <td><span class="status status-pending">Diproses</span></td>
+                                <td>
+                                    <a href="#" class="btn" style="padding: 5px 10px; background: var(--primary); color: white;">Detail</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>PTSP/2024/00125</td>
+                                <td>Transkrip Nilai</td>
+                                <td>17 Nov 2024</td>
+                                <td><span class="status status-rejected">Perlu Revisi</span></td>
+                                <td>
+                                    <a href="#" class="btn" style="padding: 5px 10px; background: var(--primary); color: white;">Detail</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

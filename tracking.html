@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Permohonan - SIPENTA MAN Ambon</title>
+    <link rel="icon" type="image/x-icon" href="aset/logo.webp">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="aset/logo.png" alt="MAN Ambon">
+                    <div class="logo-text">
+                        <h1>MAN AMBON</h1>
+                        <p>PTSP Digital</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 2rem;">
+                    <a href="index.html" class="btn btn-outline">
+                        <i class="fas fa-home"></i> Beranda
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Tracking Content -->
+    <section class="dashboard">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Lacak Status Permohonan</h2>
+                <p>Masukkan nomor permohonan untuk mengetahui status pengajuan Anda</p>
+            </div>
+            
+            <!-- Search Form -->
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto;">
+                <form id="trackingForm">
+                    <div class="form-group">
+                        <label for="nomorPermohonan">Nomor Permohonan *</label>
+                        <input type="text" id="nomorPermohonan" class="form-control" placeholder="Contoh: PTSP/2024/00123" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-search"></i> Lacak Permohonan
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Tracking Result -->
+            <div id="trackingResult" style="display: none; margin-top: 3rem;">
+                <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <h3 style="margin-bottom: 1rem;">Status Permohonan: <span class="status status-pending">Diproses</span></h3>
+                    
+                    <!-- Tracking Timeline -->
+                    <div style="margin: 2rem 0;">
+                        <h4 style="margin-bottom: 1rem;">Progress Permohonan</h4>
+                        <div style="position: relative; padding-left: 2rem;">
+                            <!-- Timeline Item -->
+                            <div style="position: relative; margin-bottom: 2rem;">
+                                <div style="position: absolute; left: -2rem; top: 0; width: 20px; height: 20px; background: var(--success); border-radius: 50%;"></div>
+                                <div style="border-left: 2px solid var(--success); position: absolute; left: -1.9rem; top: 20px; bottom: -2rem;"></div>
+                                <h5 style="color: var(--success);">Pengajuan Diterima</h5>
+                                <p>15 November 2024 - 09:30 WIT</p>
+                                <p>Permohonan telah diterima oleh sistem</p>
+                            </div>
+                            
+                            <!-- Timeline Item -->
+                            <div style="position: relative; margin-bottom: 2rem;">
+                                <div style="position: absolute; left: -2rem; top: 0; width: 20px; height: 20px; background: var(--success); border-radius: 50%;"></div>
+                                <div style="border-left: 2px solid var(--success); position: absolute; left: -1.9rem; top: 20px; bottom: -2rem;"></div>
+                                <h5 style="color: var(--success);">Verifikasi Dokumen</h5>
+                                <p>15 November 2024 - 14:15 WIT</p>
+                                <p>Dokumen sedang diverifikasi oleh admin</p>
+                            </div>
+                            
+                            <!-- Timeline Item -->
+                            <div style="position: relative; margin-bottom: 2rem;">
+                                <div style="position: absolute; left: -2rem; top: 0; width: 20px; height: 20px; background: var(--warning); border-radius: 50%;"></div>
+                                <div style="border-left: 2px solid #e2e8f0; position: absolute; left: -1.9rem; top: 20px; bottom: -2rem;"></div>
+                                <h5 style="color: var(--warning);">Menunggu Persetujuan</h5>
+                                <p>Sedang diproses</p>
+                                <p>Menunggu persetujuan Kepala Madrasah</p>
+                            </div>
+                            
+                            <!-- Timeline Item -->
+                            <div style="position: relative;">
+                                <div style="position: absolute; left: -2rem; top: 0; width: 20px; height: 20px; background: #e2e8f0; border-radius: 50%;"></div>
+                                <h5 style="color: var(--gray);">Selesai</h5>
+                                <p>-</p>
+                                <p>Permohonan akan diselesaikan</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Detail Permohonan -->
+                    <div class="table-container">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 600; width: 30%;">Nomor Permohonan</td>
+                                    <td>PTSP/2024/00123</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Jenis Layanan</td>
+                                    <td>Surat Keterangan Aktif</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Tanggal Pengajuan</td>
+                                    <td>15 November 2024</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Nama Pemohon</td>
+                                    <td>Ahmad</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Keterangan</td>
+                                    <td>Untuk keperluan administrasi beasiswa</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
